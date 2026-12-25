@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BOUA Admin – Plateforme de gestion administrative tout-en-un</title>
+  <meta name="description" content="BOUA Admin : gérez factures, devis, dépenses, voyages, carburant, DeCA, documents scannés, photos et vidéos depuis une seule plateforme en ligne, sur mobile et ordinateur.">
+  <meta name="keywords" content="BOUA Admin, gestion administrative, facturation, devis, transport, DeCA, carburant, scanner, documents, plateforme en ligne">
+  <meta name="author" content="BOUA Admin">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#12294b">
+  <link rel="canonical" href="https://plateforme-gold.vercel.app/">
+  <link rel="alternate" hreflang="fr" href="https://plateforme-gold.vercel.app/">
+  <link rel="alternate" hreflang="es" href="https://plateforme-gold.vercel.app/?lang=es">
+  <link rel="alternate" hreflang="ar" href="https://plateforme-gold.vercel.app/?lang=ar">
+  <link rel="alternate" hreflang="en" href="https://plateforme-gold.vercel.app/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://plateforme-gold.vercel.app/">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icones/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/icones/apple-touch-icon.png">
+
+  <!-- Open Graph / Réseaux sociaux -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BOUA Admin">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="BOUA Admin – Plateforme de gestion administrative tout-en-un">
+  <meta property="og:description" content="Facturation, dépenses, voyages, carburant, DeCA, scanner, photos et vidéos : tout votre travail administratif au même endroit.">
+  <meta property="og:url" content="https://plateforme-gold.vercel.app/">
+  <meta property="og:image" content="https://plateforme-gold.vercel.app/icones/partage.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BOUA Admin – Gestion administrative tout-en-un">
+  <meta name="twitter:description" content="Factures, voyages, carburant, DeCA et documents scannés dans une seule plateforme.">
+
+  <!-- Données structurées (JSON-LD) pour Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "BOUA Admin",
+        "alternateName": ["BOUA Admin plateforme", "BOUA Administration"],
+        "url": "https://plateforme-gold.vercel.app/",
+        "inLanguage": "fr"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "BOUA Admin",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, Android, iOS, Windows, macOS, Linux",
+        "description": "Plateforme de gestion administrative et transport : facturation, dépenses, voyages, carburant, DeCA, scanner, photos et vidéos.",
+        "url": "https://plateforme-gold.vercel.app/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Où sont stockées mes données ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dans le cloud Firebase de Google. Chaque entreprise voit seulement ses propres données, et ses employés seulement ce qu’elle autorise. Une copie reste sur votre appareil pour travailler sans connexion, et vous pouvez télécharger une sauvegarde depuis les paramètres."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Puis-je filmer et prendre des photos ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui. Le module Photos & vidéos utilise la caméra de votre appareil, après votre autorisation, et classe les fichiers dans votre galerie."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Puis-je installer la plateforme comme une application ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui. BOUA Admin s’installe sur Android, iPhone, iPad et ordinateur avec le bouton « Installer l’application », sans passer par un magasin d’applications."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment obtenir une facture en PDF ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ouvrez la facture, touchez « Imprimer / Enregistrer en PDF » puis choisissez « Enregistrer au format PDF ». Le document peut être en français, espagnol, arabe ou anglais."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preload" href="/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/tailwind.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <noscript>
+    <p style="padding:2rem;text-align:center">BOUA Admin nécessite JavaScript pour fonctionner. Veuillez l'activer dans votre navigateur.</p>
+  </noscript>
+
+  <!-- ===================== SITE PUBLIC (indexé par Google) ===================== -->
+  <div id="landing">
+    <header class="ac-tete">
+      <a href="/" class="ac-marque" aria-label="BOUA Admin – accueil"><img src="/icones/logo-192.png" alt="" width="44" height="44"> BOUA Admin</a>
+      <nav aria-label="Navigation principale">
+        <a class="ac-lien" href="#fonctions">Fonctionnalités</a>
+        <a class="ac-lien" href="#medias">Photos &amp; vidéos</a>
+        <a class="ac-lien" href="#faq">FAQ</a>
+        <select class="choix-langue" aria-label="Langue"><option>Français</option></select>
+        <button data-action="installer" class="btn-installer btn-tete" aria-label="Installer l’application"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#download"></use></svg> <span>Installer</span></button>
+        <button data-action="open-auth" class="btn-primary">Connexion</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="ac-hero">
+        <div class="ac-texte">
+          <img class="hero-logo" src="/icones/logo-complet.webp" alt="BOUA Trans" width="640" height="640" fetchpriority="high">
+          <h1>Tout votre travail administratif au même endroit</h1>
+          <p>Devis, factures, dépenses, voyages, carburant, DeCA, documents scannés, photos et vidéos : gérez tout depuis votre navigateur ou votre téléphone.</p>
+          <div class="ac-boutons">
+            <button data-action="open-auth" class="btn-orange grand">Accéder à mon espace</button>
+            <button data-action="installer" class="btn-installer btn-secondary grand"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#smartphone"></use></svg> Installer l’application</button>
+          </div>
+        </div>
+        <div class="ac-visuel">
+          <svg class="ac-arc" viewBox="0 0 600 600" aria-hidden="true"><path class="arc-bleu" d="M40 470C70 190 260 50 560 90"/><path class="arc-orange" d="M95 500C130 260 300 130 575 165"/></svg>
+          <img class="ac-ecran" src="/icones/apercu.webp" alt="Tableau de bord de BOUA Admin sur téléphone" width="780" height="1600">
+        </div>
+      </section>
+
+      <section class="ac-trajet" aria-labelledby="t-trajet">
+        <h2 id="t-trajet">Un voyage, du départ au bilan</h2>
+        <ol>
+          <li><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#route"></use></svg><h3>Départ</h3><p>Touchez « Commencer un voyage ». L’heure et les kilomètres sont notés.</p></li>
+          <li><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#file-check-2"></use></svg><h3>DeCA</h3><p>Le document de contrôle se remplit avec le voyage et reçoit son code QR.</p></li>
+          <li><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#fuel"></use></svg><h3>Carburant</h3><p>À la station, le téléphone scanne le ticket tout seul.</p></li>
+          <li><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#banknote"></use></svg><h3>Arrivée</h3><p>Vous voyez la durée, les kilomètres et ce que le voyage a rapporté.</p></li>
+        </ol>
+      </section>
+
+      <section id="fonctions" class="ac-fonctions">
+        <h2>Une plateforme complète</h2>
+        <div class="ac-groupes">
+          <div><h3>Transport</h3><ul>
+            <li><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#route"></use></svg><div><h4>Voyages</h4><p>Heure de départ, heure d’arrivée et kilomètres de chaque voyage.</p></div></li>
+            <li><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#file-check-2"></use></svg><div><h4>DeCA avec QR</h4><p>Générez le document de contrôle du transport en PDF, avec son code QR.</p></div></li>
+            <li><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#fuel"></use></svg><div><h4>Carburant</h4><p>Chaque plein avec son ticket scanné, le prix au litre et la consommation du camion.</p></div></li>
+            <li><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#truck"></use></svg><div><h4>Véhicules</h4><p>ITV, assurance, entretien : soyez prévenu avant chaque échéance.</p></div></li>
+          </ul></div>
+          <div><h3>Bureau</h3><ul>
+            <li><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#receipt-text"></use></svg><div><h4>Devis &amp; factures</h4><p>Numérotation automatique, TVA, suivi des paiements et PDF en 4 langues.</p></div></li>
+            <li><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#wallet"></use></svg><div><h4>Dépenses &amp; résultat</h4><p>Catégorisez vos dépenses et suivez vos revenus sur un tableau de bord clair.</p></div></li>
+            <li><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#scan-line"></use></svg><div><h4>Scanner partout</h4><p>Tickets, feuilles de route, DeCA, factures : scannez avec le téléphone, en PDF net.</p></div></li>
+            <li><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#folder"></use></svg><div><h4>Documents</h4><p>Factures, justificatifs, feuilles de route : scannez, classez et retrouvez vos fichiers.</p></div></li>
+            <li><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#calendar-days"></use></svg><div><h4>Agenda</h4><p>Vos rendez-vous et vos échéances dans un calendrier clair.</p></div></li>
+          </ul></div>
+          <div><h3>Clients et équipe</h3><ul>
+            <li><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#globe"></use></svg><div><h4>Page publique</h4><p>Présentez vos services et vos photos, recevez les demandes de vos clients et répondez-leur.</p></div></li>
+            <li><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#play"></use></svg><div><h4>YouTube, Facebook, TikTok</h4><p>Collez l’adresse d’une vidéo : elle s’affiche sur votre page publique.</p></div></li>
+            <li><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#calendar-days"></use></svg><div><h4>Réservation en ligne</h4><p>Vos visiteurs choisissent un créneau libre de votre agenda.</p></div></li>
+            <li><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#pen-line"></use></svg><div><h4>Devis signés en ligne</h4><p>Vos clients signent vos devis avec le doigt, sans créer de compte.</p></div></li>
+            <li><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#users"></use></svg><div><h4>Comptes employés</h4><p>Invitez votre équipe et choisissez ce que chacun peut voir ou modifier.</p></div></li>
+            <li><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#timer"></use></svg><div><h4>Pointage</h4><p>Chaque personne enregistre ses heures de travail en un clic.</p></div></li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section id="medias" class="ac-medias">
+        <div><h2>Filmez et photographiez directement</h2>
+          <p>Utilisez la caméra de votre appareil pour capturer un justificatif, un chantier, un reçu ou une vidéo. Les médias sont classés automatiquement dans votre galerie.</p></div>
+        <div class="media-actions">
+            <button type="button" class="gros photo" data-action="open-auth" data-vers="medias" data-faire="camera"><span><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#camera"></use></svg></span>Prendre une photo</button>
+            <button type="button" class="gros video" data-action="open-auth" data-vers="medias" data-faire="camera"><span><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#play"></use></svg></span>Filmer</button>
+            <button type="button" class="gros import" data-action="open-auth" data-vers="medias"><span><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#upload"></use></svg></span>Importer des fichiers</button>
+          </div>
+      </section>
+
+      <section id="faq" class="ac-faq">
+        <h2>Questions fréquentes</h2>
+        <details class="faq"><summary>Où sont stockées mes données ?</summary><p>Dans le cloud Firebase de Google. Chaque entreprise voit seulement ses propres données, et ses employés seulement ce qu’elle autorise. Une copie reste sur votre appareil pour travailler sans connexion, et vous pouvez télécharger une sauvegarde depuis les paramètres.</p></details>
+        <details class="faq"><summary>Puis-je filmer et prendre des photos ?</summary><p>Oui. Le module Photos &amp; vidéos utilise la caméra de votre appareil, après votre autorisation, et classe les fichiers dans votre galerie.</p></details>
+        <details class="faq"><summary>Puis-je installer la plateforme comme une application ?</summary><p>Oui. BOUA Admin s’installe sur Android, iPhone, iPad et ordinateur avec le bouton « Installer l’application », sans passer par un magasin d’applications.</p></details>
+        <details class="faq"><summary>Comment obtenir une facture en PDF ?</summary><p>Ouvrez la facture, touchez « Imprimer / Enregistrer en PDF » puis choisissez « Enregistrer au format PDF ». Le document peut être en français, espagnol, arabe ou anglais.</p></details>
+      </section>
+
+      <section class="ac-fin">
+        <h2>Prêt à gagner du temps ?</h2>
+        <button data-action="open-auth" class="btn-orange grand">Accéder à mon espace</button>
+      </section>
+    </main>
+    <footer class="ac-pied"><img src="/icones/logo-192.png" alt="" width="56" height="56" loading="lazy"><span>© 2026 BOUA Admin</span></footer>
+  </div>
+
+  <!-- ===================== CHARGEMENT ===================== -->
+  <div id="chargement" class="hidden"><img src="/icones/logo-complet.webp" alt="BOUA Trans" width="220" height="220"><p>Chargement de votre espace…</p></div>
+
+  <!-- ===================== CONNEXION / INSCRIPTION ===================== -->
+  <div id="auth-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="auth-titre">
+    <div class="modal-card auth-card">
+      <button type="button" class="modal-x" data-action="close-auth" aria-label="Fermer">✕</button>
+      <img class="auth-logo" src="/icones/logo-192.png" alt="" width="84" height="84">
+      <h2 id="auth-titre" class="modal-titre">Connexion</h2>
+      <form id="login-form" class="form-auth">
+        <div class="form-field hidden" id="login-equipe"><label for="login-email">Email</label><input id="login-email" type="email" class="input" autocomplete="username"></div>
+        <div class="form-field"><label for="login-password">Mot de passe</label><div class="mdp-champ"><input id="login-password" type="password" class="input" autocomplete="current-password" required><button type="button" id="mdp-voir" aria-label="Voir le mot de passe" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#eye"></use></svg></button></div></div>
+        <p id="login-error" class="form-erreur hidden" role="alert"></p>
+        <button type="submit" class="btn-primary">Entrer</button>
+      </form>
+      <form id="register-form" class="form-auth hidden">
+        <div class="form-field"><label for="reg-name">Nom complet</label><input id="reg-name" class="input" autocomplete="name" maxlength="100" required></div>
+        <div class="form-field"><label for="reg-email">Email</label><input id="reg-email" type="email" class="input" autocomplete="email" required></div>
+        <div class="form-field"><label for="reg-password">Mot de passe (8 caractères minimum)</label><input id="reg-password" type="password" class="input" autocomplete="new-password" minlength="8" required></div>
+        <p id="reg-error" class="form-erreur hidden" role="alert"></p>
+        <button type="submit" class="btn-primary">Créer mon compte</button>
+        <p class="bascule">Déjà un compte ? <button type="button" class="btn-lien" data-action="vers-connexion">Se connecter</button></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== ESPACE PRIVÉ ===================== -->
+  <div id="app" class="hidden">
+    <aside id="sidebar" class="sidebar-mobile">
+      <div class="sidebar-header"><img src="/icones/logo-192.png" alt="" width="42" height="42"> BOUA Admin</div>
+      <nav class="sidebar-nav" aria-label="Modules">
+        <a href="#/dashboard" class="nav-link" data-module="dashboard"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#layout-dashboard"></use></svg><span>Tableau de bord</span></a>
+        <p class="nav-groupe">Espace public</p>
+        <a href="#/demandes" class="nav-link" data-module="demandes"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#inbox"></use></svg><span>Demandes</span><b id="nb-demandes" class="pastille"></b></a>
+        <a href="#/page" class="nav-link" data-module="page"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#globe"></use></svg><span>Page publique</span></a>
+        <p class="nav-groupe">Contenu</p>
+        <a href="#/medias" class="nav-link" data-module="medias"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#images"></use></svg><span>Médias</span></a>
+        <a href="#/documents" class="nav-link" data-module="documents"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#folder"></use></svg><span>Documents</span></a>
+        <p class="nav-groupe">Gestion</p>
+        <a href="#/factures" class="nav-link" data-module="factures"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#receipt-text"></use></svg><span>Devis &amp; factures</span></a>
+        <a href="#/depenses" class="nav-link" data-module="depenses"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#wallet"></use></svg><span>Dépenses</span></a>
+        <p class="nav-groupe">Transport</p>
+        <a href="#/voyages" class="nav-link" data-module="voyages"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#route"></use></svg><span>Voyages</span></a>
+        <a href="#/carte" class="nav-link" data-module="carte"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#map"></use></svg><span>Carte des voyages</span></a>
+        <a href="#/carburant" class="nav-link" data-module="carburant"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#fuel"></use></svg><span>Carburant</span></a>
+        <a href="#/deca" class="nav-link" data-module="deca"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#file-check-2"></use></svg><span>DeCA</span></a>
+        <a href="#/vehicules" class="nav-link" data-module="vehicules"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#truck"></use></svg><span>Véhicules</span></a>
+        <p class="nav-groupe">Organisation</p>
+        <a href="#/agenda" class="nav-link" data-module="agenda"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#calendar-days"></use></svg><span>Agenda</span></a>
+        <a href="#/pointages" class="nav-link" data-module="pointages"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#timer"></use></svg><span>Pointage</span></a>
+        <p class="nav-groupe">Administration</p>
+        <a href="#/equipe" class="nav-link" data-module="equipe"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#users"></use></svg><span>Équipe et accès</span></a>
+        <a href="#/historique" class="nav-link" data-module="historique"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#history"></use></svg><span>Historique</span></a>
+        <a href="#/corbeille" class="nav-link" data-module="corbeille"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#trash-2"></use></svg><span>Corbeille</span></a>
+        <a href="#/parametres" class="nav-link" data-module="parametres"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#settings"></use></svg><span>Paramètres</span></a>
+      </nav>
+      <button type="button" id="btn-logout" class="sidebar-logout"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#log-out"></use></svg> <span>Déconnexion</span></button>
+    </aside>
+    <div id="voile" class="hidden" data-action="menu"></div>
+    <div class="colonne">
+      <header class="topbar">
+        <button type="button" id="btn-menu" class="btn-icon" data-action="menu" aria-label="Menu" aria-expanded="false" aria-controls="sidebar"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#menu"></use></svg></button>
+        <h1 id="topbar-title">Tableau de bord</h1>
+        <span id="hors-ligne" class="badge badge-warn hidden">Hors ligne</span>
+        <button type="button" class="btn-icon" data-action="chercher" aria-label="Rechercher partout" title="Rechercher partout"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#search"></use></svg></button>
+        <button type="button" class="btn-icon cloche" data-action="alertes" aria-label="Notifications" title="Notifications"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#bell"></use></svg><b id="nb-alertes" class="pastille"></b></button>
+        <button type="button" class="btn-icon btn-installer" data-action="installer" aria-label="Installer l’application" title="Installer l’application"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#download"></use></svg></button>
+        <select class="choix-langue" aria-label="Langue"><option>Français</option></select>
+        <span id="user-badge" class="user-badge" translate="no"></span>
+      </header>
+      <main id="main-content" class="main-content"></main>
+    </div>
+    <nav class="mobile-bottom-nav" aria-label="Navigation rapide">
+      <a href="#/dashboard" class="mnav" data-module="dashboard"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#house"></use></svg><span>Accueil</span></a>
+      <a href="#/voyages" class="mnav" data-module="voyages"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#route"></use></svg><span>Voyages</span></a>
+      <button type="button" class="mnav-plus" data-action="plus" aria-label="Ajouter"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#plus"></use></svg></button>
+      <a href="#/carburant" class="mnav" data-module="carburant"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#fuel"></use></svg><span>Carburant</span></a>
+      <a href="#/deca" class="mnav" data-module="deca"><svg class="ico" aria-hidden="true"><use href="/icones/menu.svg#file-check-2"></use></svg><span>DeCA</span></a>
+    </nav>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Fenêtre"><div id="modal-card" class="modal-card"></div></div>
+  <div id="toast-container" aria-live="polite"></div>
+  <div id="zone-impression"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

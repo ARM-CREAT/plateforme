@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /s/
+Disallow: /c/
+
+Sitemap: https://plateforme-gold.vercel.app/sitemap.xml
